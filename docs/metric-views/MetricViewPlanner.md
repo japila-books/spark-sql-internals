@@ -39,7 +39,7 @@ In the end, `planWrite` returns a `MetricViewPlaceholder` with `isCreate` flag e
 
 * `MetricViewHelper` is requested to [analyzeMetricViewText](MetricViewHelper.md#analyzeMetricViewText)
 
-## Create MetricView from YAML Definition File { #parseYAML }
+## Parse YAML Definition File { #parseYAML }
 
 ```scala
 parseYAML(
