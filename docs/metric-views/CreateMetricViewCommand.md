@@ -9,7 +9,7 @@ title: CreateMetricViewCommand
 `CreateMetricViewCommand` represents a [CreateMetricView](CreateMetricView.md) on the [session catalog](../connector/catalog/CatalogV2Util.md#isSessionCatalog) at execution.
 
 ??? note "CreateMetricViews on Non-Session V2 Catalogs"
-    `CreateMetricView`s on non-session v2 catalogs become [CreateV2MetricViewExec](CreateV2MetricViewExec.md) leaf physical commands when [DataSourceV2Strategy](../execution-planning-strategies/DataSourceV2Strategy.md) is executed.
+    `CreateMetricView`s on non-session v2 catalogs are executed as [CreateV2MetricViewExec](CreateV2MetricViewExec.md) leaf physical commands.
 
 ## Creating Instance
 

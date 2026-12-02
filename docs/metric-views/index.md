@@ -21,7 +21,14 @@ $$
 
 Metric views use dimensions and measures for proper aggregation semantics.
 
-Metric views are registered as views in the session catalog (with [`METRIC_VIEW` table type](ViewHelper.md#prepareTable)).
+## Metric Views are Permanent Views
+
+Metric views are registered as (permanent) views in the table catalogs:
+
+Table Catalog | Table Type | Operator
+-|-|-
+`spark_catalog` session catalog | [`METRIC_VIEW` table type](ViewHelper.md#prepareTable) | [CreateMetricViewCommand](CreateMetricViewCommand.md) logical command
+Non-session V2 catalog | [`METRIC_VIEW` table type](../connector/catalog/TableSummary.md#METRIC_VIEW_TABLE_TYPE) | [CreateV2MetricViewExec](CreateV2MetricViewExec.md) physical operator
 
 ## Examples
 
