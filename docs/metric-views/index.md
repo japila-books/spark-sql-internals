@@ -4,7 +4,7 @@
 
 Per the [SPIP](https://docs.google.com/document/d/1xVTLijvDTJ90lZ_ujwzf9HvBJgWg0mY6cYM44Fcghl0/edit?tab=t.0#heading=h.5fdy0uyv19hp), Spark users can define business metrics (e.g., "active users", "revenue", or "revenue per customer") once and then ask for those metrics by dimension (date, country, product).
 
-Metric Views are [MetricView](MetricView.md)s defined in [YAML format](MetricViewFactory.md#fromYAML) (with `0.1` version).
+Metric Views are [MetricView](MetricView.md)s defined in [YAML format](MetricViewFactory.md#fromYAML) (with the fixed `0.1` version).
 
 Metric views are created using [CREATE VIEW WITH METRICS](../sql/SparkSqlAstBuilder.md#visitCreateMetricView) SQL statement.
 
@@ -20,6 +20,8 @@ $$
 ```
 
 Metric views use dimensions and measures for proper aggregation semantics.
+
+Metric views are registered as views in the session catalog (with [`METRIC_VIEW` table type](ViewHelper.md#prepareTable)).
 
 ## Examples
 

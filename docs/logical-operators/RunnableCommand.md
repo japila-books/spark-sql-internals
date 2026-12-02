@@ -8,7 +8,7 @@ title: RunnableCommand
 
 ## Contract
 
-### Executing Command { #run }
+### Execute Command { #run }
 
 ```scala
 run(
@@ -20,6 +20,7 @@ Executes the command for side effects (possibly giving [Row](../Row.md) back wit
 See:
 
 * [CreateViewCommand](CreateViewCommand.md#run)
+* [CreateMetricViewCommand](../metric-views/CreateMetricViewCommand.md#run)
 
 Used when:
 
@@ -29,13 +30,15 @@ Used when:
 
 * `AlterViewAsCommand`
 * [CreateViewCommand](CreateViewCommand.md)
+* [ExplainCommand](ExplainCommand.md)
 * [LeafRunnableCommand](LeafRunnableCommand.md)
+* [UnaryRunnableCommand](UnaryRunnableCommand.md)
 
 ## Query Planning
 
 `RunnableCommand` logical operators are resolved to [ExecutedCommandExec](../physical-operators/ExecutedCommandExec.md) physical operators in [BasicOperators](../execution-planning-strategies/BasicOperators.md#RunnableCommand) execution planning strategy.
 
-## <span id="metrics"> Performance Metrics
+## Performance Metrics { #metrics }
 
 ```scala
 metrics: Map[String, SQLMetric]
@@ -47,6 +50,8 @@ metrics: Map[String, SQLMetric]
 
 ??? note "Lazy Value"
     `metrics` is a Scala **lazy value** to guarantee that the code to initialize it is executed once only (when accessed for the first time) and cached afterwards.
+
+---
 
 `metrics` is used when:
 

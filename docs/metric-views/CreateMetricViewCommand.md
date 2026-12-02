@@ -2,9 +2,9 @@
 title: CreateMetricViewCommand
 ---
 
-# CreateMetricViewCommand Logical Operator
+# CreateMetricViewCommand Logical Command
 
-`CreateMetricViewCommand` is a [UnaryRunnableCommand](../logical-operators/RunnableCommand.md#UnaryRunnableCommand) to [create a metric view in the session catalog](#run).
+`CreateMetricViewCommand` is a [UnaryRunnableCommand](../logical-operators/UnaryRunnableCommand.md) to [create a metric view in the session catalog](#run).
 
 `CreateMetricViewCommand` represents a [CreateMetricView](CreateMetricView.md) on the [session catalog](../connector/catalog/CatalogV2Util.md#isSessionCatalog) at execution.
 
@@ -15,7 +15,7 @@ title: CreateMetricViewCommand
 
 `CreateMetricViewCommand` takes the following to be created:
 
-* <span id="child"> Child [LogicalPlan](../logical-operators/LogicalPlan.md)
+* <span id="child"> Child [logical plan](../logical-operators/LogicalPlan.md)
 * <span id="userSpecifiedColumns"> User-specified columns
 * <span id="comment"> Comment (optional)
 * <span id="properties"> Properties
@@ -27,7 +27,7 @@ title: CreateMetricViewCommand
 
 * `ResolveSessionCatalog` logical resolution rule is [executed](../logical-analysis-rules/ResolveSessionCatalog.md#apply) (with a [logical plan](../logical-operators/LogicalPlan.md) with [CreateMetricView](CreateMetricView.md)s with the [session catalog](../connector/catalog/CatalogV2Util.md#isSessionCatalog))
 
-## Executing Command { #run }
+## Execute Command { #run }
 
 ??? note "RunnableCommand"
 
@@ -38,7 +38,7 @@ title: CreateMetricViewCommand
 
     `run` is part of the [RunnableCommand](../logical-operators/RunnableCommand.md#run) abstraction.
 
-`run` [createMetricViewInSessionCatalog](#createMetricViewInSessionCatalog) for this [child logical plan](#child) pointing at the [`spark_catalog` session catalog](../connector/catalog/CatalogV2Util.md#isSessionCatalog).
+`run` [registers a metric view in the session catalog](#createMetricViewInSessionCatalog) when the catalog of this [child logical operator](#child) is the [`spark_catalog` session catalog](../connector/catalog/CatalogV2Util.md#isSessionCatalog).
 
 ??? note "SparkException"
     `run` throws a `SparkException` for non-session catalogs:
@@ -47,7 +47,7 @@ title: CreateMetricViewCommand
     Failed to resolve identifier for creating metric view
     ```
 
-### createMetricViewInSessionCatalog { #createMetricViewInSessionCatalog }
+### Register Metric View in Session Catalog { #createMetricViewInSessionCatalog }
 
 ```scala
 createMetricViewInSessionCatalog(
@@ -55,4 +55,4 @@ createMetricViewInSessionCatalog(
   resolved: ResolvedIdentifier): Seq[Row]
 ```
 
-`createMetricViewInSessionCatalog`...FIXME
+`createMetricViewInSessionCatalog` [prepares a catalog view definition](ViewHelper.md#prepareTable) (as `METRIC_VIEW`) and requests the session catalog to [register it](../SessionCatalog.md#createTable).
