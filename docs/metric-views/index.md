@@ -6,6 +6,10 @@ Per the [SPIP](https://docs.google.com/document/d/1xVTLijvDTJ90lZ_ujwzf9HvBJgWg0
 
 Metric Views are [MetricView](MetricView.md)s defined in [YAML format](MetricViewFactory.md#fromYAML) (with the fixed `0.1` version).
 
+Metric views use dimensions and measures for proper aggregation semantics.
+
+## CREATE VIEW WITH METRICS SQL Statement
+
 Metric views are created using [CREATE VIEW WITH METRICS](../sql/SparkSqlAstBuilder.md#visitCreateMetricView) SQL statement.
 
 ```sql
@@ -13,13 +17,18 @@ CREATE OR REPLACE VIEW metric_view
 WITH METRICS
 LANGUAGE YAML
 AS $$
-version: 0.1
-
-source: SELECT * FROM range(5)
+version: "0.1"
+source: transactions
+dimensions:
+  - name: customer_id
+    expr: customer_id
+measures:
+  - name: total_revenue
+    expr: SUM(revenue)
+  - name: transaction_count
+    expr: COUNT(*)
 $$
 ```
-
-Metric views use dimensions and measures for proper aggregation semantics.
 
 ## Metric Views are Permanent Views
 
@@ -29,6 +38,50 @@ Table Catalog | Table Type | Operator
 -|-|-
 `spark_catalog` session catalog | [`METRIC_VIEW` table type](ViewHelper.md#prepareTable) | [CreateMetricViewCommand](CreateMetricViewCommand.md) logical command
 Non-session V2 catalog | [`METRIC_VIEW` table type](../connector/catalog/TableSummary.md#METRIC_VIEW_TABLE_TYPE) | [CreateV2MetricViewExec](CreateV2MetricViewExec.md) physical operator
+
+## `measure` Aggregate Function
+
+`measure` aggregate function is used to calculate a measure defined in a metric view.
+
+```text
+spark-sql (default)> DESCRIBE FUNCTION measure;
+Function: measure
+Class: org.apache.spark.sql.catalyst.expressions.aggregate.Measure
+Usage: measure(expr) - this function is used and can only be used to calculate a measure defined in a metric view.
+```
+
+`measure` function is represented by [Measure](Measure.md) unary expression in a logical query plan.
+
+```scala
+sql("SELECT measure(total_revenue) FROM metric_view").explain(extended=true)
+```
+
+=== "Output"
+    ```text
+    == Parsed Logical Plan ==
+    'Project [unresolvedalias('measure('total_revenue))]
+    +- 'UnresolvedRelation [metric_view], [], false
+
+    == Analyzed Logical Plan ==
+    measure(total_revenue): bigint
+    Aggregate [sum(revenue#35) AS measure(total_revenue)#34L]
+    +- ResolvedMetricView `spark_catalog`.`default`.`metric_view`
+      +- Project [revenue#14 AS revenue#35, cast(customer_id#13 as int) AS customer_id#30]
+          +- SubqueryAlias spark_catalog.default.transactions
+            +- Relation spark_catalog.default.transactions[customer_id#13,revenue#14] parquet
+
+    == Optimized Logical Plan ==
+    Aggregate [sum(revenue#14) AS measure(total_revenue)#34L]
+    +- Project [revenue#14]
+      +- Relation spark_catalog.default.transactions[customer_id#13,revenue#14] parquet
+
+    == Physical Plan ==
+    AdaptiveSparkPlan isFinalPlan=false
+    +- HashAggregate(keys=[], functions=[sum(revenue#14)], output=[measure(total_revenue)#34L])
+      +- Exchange SinglePartition, ENSURE_REQUIREMENTS, [plan_id=50]
+          +- HashAggregate(keys=[], functions=[partial_sum(revenue#14)], output=[sum#38L])
+            +- FileScan parquet spark_catalog.default.transactions[revenue#14] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/Users/jacek/oss/spark/spark-warehouse/transactions], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<revenue:int>
+    ```
 
 ## Examples
 
