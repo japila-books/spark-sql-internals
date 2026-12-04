@@ -39,7 +39,7 @@
 * `V2SessionCatalog` is requested to [createTable](V2SessionCatalog.md#createTable)
 * `CatalogImpl` is requested to [createTable](CatalogImpl.md#createTable)
 
-## <span id="bucketSpec"> Bucketing Specification
+## Bucketing Specification { #bucketSpec }
 
 ```scala
 bucketSpec: Option[BucketSpec] = None
@@ -73,7 +73,7 @@ bucketSpec: Option[BucketSpec] = None
     1. Use [ShowCreateTableCommand](logical-operators/ShowCreateTableCommand.md) to review the Spark DDL syntax
     1. Use [Catalog.listColumns](CatalogImpl.md#listColumns) to list all columns (incl. bucketing columns)
 
-## <span id="tableType"><span id="CatalogTableType"> Table Type
+## <span id="CatalogTableType"> Table Type { #tableType }
 
 `CatalogTable` is given a `CatalogTableType` when [created](#creating-instance):
 
@@ -83,7 +83,7 @@ bucketSpec: Option[BucketSpec] = None
 
 `CatalogTableType` is included when a `TreeNode` is requested for a [JSON representation](catalyst/TreeNode.md#shouldConvertToJson) for...FIXME
 
-## <span id="stats"> Statistics
+## Statistics { #stats }
 
 ```scala
 stats: Option[CatalogStatistics] = None
@@ -118,7 +118,7 @@ The `CatalogStatistics` is updated (_altered_) when:
 
 `CatalogStatistics` is **Statistics** in [toLinkedHashMap](#toLinkedHashMap).
 
-## <span id="toLinkedHashMap"> toLinkedHashMap
+## toLinkedHashMap { #toLinkedHashMap }
 
 ```scala
 toLinkedHashMap: LinkedHashMap[String, String]

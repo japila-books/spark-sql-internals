@@ -12,7 +12,7 @@ planRead(
 
 `planRead` [creates a MetricView](#parseYAML) (from the given `yaml` text).
 
-In the end, `planRead` returns a `MetricViewPlaceholder`.
+In the end, `planRead` returns a [MetricViewPlaceholder](MetricViewPlaceholder.md).
 
 ---
 

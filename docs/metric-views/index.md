@@ -1,19 +1,21 @@
 # Metric Views
 
-[Apache Spark 4.2.0](https://issues.apache.org/jira/browse/SPARK-54119) introduced support for **metric views** which are views with measures and dimensions.
+[Apache Spark 4.2.0](https://issues.apache.org/jira/browse/SPARK-54119) introduced support for **metric views** to define a semantic layer over raw data by declaring **dimensions** (_grouping columns_) and **measures** (_pre-aggregated metrics_).
 
 Per the [SPIP](https://docs.google.com/document/d/1xVTLijvDTJ90lZ_ujwzf9HvBJgWg0mY6cYM44Fcghl0/edit?tab=t.0#heading=h.5fdy0uyv19hp), Spark users can define business metrics (e.g., "active users", "revenue", or "revenue per customer") once and then ask for those metrics by dimension (date, country, product).
 
 Metric Views are [MetricView](MetricView.md)s defined in [YAML format](MetricViewFactory.md#fromYAML) (with the fixed `0.1` version).
 
-Metric views use dimensions and measures for proper aggregation semantics.
+Metric views use dimensions and measures for proper aggregation semantics. Measures are pre-defined aggregations that can be read using [`measure` aggregate function](#measure-aggregate-function).
+
+Metric views are resolved by [ResolveMetricView](ResolveMetricView.md) logical resolution rule at read and write (create) execution paths.
 
 ## CREATE VIEW WITH METRICS SQL Statement
 
 Metric views are created using [CREATE VIEW WITH METRICS](../sql/SparkSqlAstBuilder.md#visitCreateMetricView) SQL statement.
 
 ```sql
-CREATE OR REPLACE VIEW metric_view
+CREATE OR REPLACE VIEW transactions_metrics
 WITH METRICS
 LANGUAGE YAML
 AS $$

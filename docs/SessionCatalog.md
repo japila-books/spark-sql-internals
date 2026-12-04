@@ -357,4 +357,6 @@ parseMetricViewDefinition(
   metadata: CatalogTable): LogicalPlan
 ```
 
-`parseMetricViewDefinition`...FIXME
+`parseMetricViewDefinition` uses the given [CatalogTable](CatalogTable.md) to [plan reading a metric view](./metric-views/MetricViewPlanner.md#planRead).
+
+`parseMetricViewDefinition` uses the [viewText](CatalogTable.md#viewText) (of the given [CatalogTable](CatalogTable.md)) for the view definition.
