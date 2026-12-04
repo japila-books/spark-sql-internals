@@ -16,7 +16,7 @@ abstract class Rule[TreeType <: TreeNode[_]]
 
 ## Contract
 
-### <span id="apply"> Executing Rule
+### Execute Rule { #apply }
 
 ```scala
 apply(
@@ -25,12 +25,16 @@ apply(
 
 Applies the rule to a [TreeType](#treetype)
 
+See:
+
+* [ResolveMetricView](../metric-views/ResolveMetricView.md#apply)
+
 Used when:
 
 * `QueryExecution` utility is used to [prepareForExecution](../QueryExecution.md#prepareForExecution)
 * `AdaptiveSparkPlanExec` utility is used to [applyPhysicalRules](../physical-operators/AdaptiveSparkPlanExec.md#applyPhysicalRules)
 
-## <span id="ruleName"> Name
+## Name { #ruleName }
 
 ```scala
 ruleName: String
