@@ -21,6 +21,7 @@ nav:
     - Generated Columns: generated-columns
     - Hidden File Metadata: hidden-file-metadata
     - Hints (SQL): hints
+    - Java 17: java17.md
     - Join Queries:
       - Joins: joins.md
       - Broadcast Joins: spark-sql-joins-broadcast.md
@@ -192,6 +193,7 @@ nav:
       - ColumnarToRowExec: physical-operators/ColumnarToRowExec.md
       - ColumnarToRowTransition: physical-operators/ColumnarToRowTransition.md
       - CreateTableAsSelectExec: physical-operators/CreateTableAsSelectExec.md
+      - CreateV2ViewExec: physical-operators/CreateV2ViewExec.md
       - CodegenSupport: physical-operators/CodegenSupport.md
       - DataSourceScanExec: physical-operators/DataSourceScanExec.md
       - DataSourceV2ScanExecBase: physical-operators/DataSourceV2ScanExecBase.md
@@ -251,9 +253,12 @@ nav:
       - TableWriteExecHelper: physical-operators/TableWriteExecHelper.md
       - physical-operators/TruncateTableExec.md
       - UnaryExecNode: physical-operators/UnaryExecNode.md
+      - V2AlterViewPreparation: physical-operators/V2AlterViewPreparation.md
       - V2CommandExec: physical-operators/V2CommandExec.md
+      - V2CreateViewPreparation: physical-operators/V2CreateViewPreparation.md
       - V2ExistingTableWriteExec: physical-operators/V2ExistingTableWriteExec.md
       - V2TableWriteExec: physical-operators/V2TableWriteExec.md
+      - V2ViewPreparation: physical-operators/V2ViewPreparation.md
       - WholeStageCodegenExec: physical-operators/WholeStageCodegenExec.md
       - WindowExec: physical-operators/WindowExec.md
       - WindowExecBase: physical-operators/WindowExecBase.md

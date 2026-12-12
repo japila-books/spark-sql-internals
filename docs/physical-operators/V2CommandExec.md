@@ -4,11 +4,11 @@ title: V2CommandExec
 
 # V2CommandExec Physical Commands
 
-`V2CommandExec` is an [extension](#contract) of the [SparkPlan](SparkPlan.md) abstraction for [physical commands](#implementations) that can be [executed](#run) and cache the [result](#result) to prevent [multiple executions](#doExecute).
+`V2CommandExec` is an [extension](#contract) of the [SparkPlan](SparkPlan.md) abstraction for [physical commands](#implementations) that can be [executed](#run) and cache the [result](#result) (to prevent [multiple executions](#doExecute)).
 
 ## Contract
 
-### Executing Command { #run }
+### Execute Command { #run }
 
 ```scala
 run(): Seq[InternalRow]
@@ -27,12 +27,10 @@ Used when:
 
 ## Implementations
 
-* `LeafV2CommandExec`
 * [ShowCreateTableExec](ShowCreateTableExec.md)
-* `ShowNamespacesExec`
-* `ShowPartitionsExec`
 * [ShowTablesExec](ShowTablesExec.md)
 * [V2TableWriteExec](V2TableWriteExec.md)
+* _others_
 
 ## Result
 
