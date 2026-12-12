@@ -1,1 +1,2 @@
-zensical>=0.1.1
+# Pinned: 0.1.6 serve dies on rebuild. Keep in step with justfile
+zensical==0.1.5
